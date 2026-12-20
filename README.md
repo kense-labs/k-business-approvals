@@ -1,6 +1,6 @@
 # k-business-approvals
 
-K1899 · 多级审批流程 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1899 · 多级审批流程 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 多级审批流引擎，要求不同审批人依次签署推进至法定门槛 (quorum)，拒绝同一审批人重复刷票或已完结后再次审批。
 
@@ -11,7 +11,7 @@ K1899 · 多级审批流程 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import business_approvals;`：
 
 ```sh
-k add kense-labs/k-business-approvals --version "^0.1.0"
+k add kense-labs/k-business-approvals --version "^0.1.1"
 k lock
 k audit
 ```

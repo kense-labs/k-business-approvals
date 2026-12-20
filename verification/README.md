@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `dcea5ff6db06aff7b58a4c84ceb609cb0729b84b`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `d43ed899ea7f51ed60d36562ff30d02027bc3988`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为多级审批流引擎，要求不同审批人依次签署推进至法定门槛 (quorum)，拒绝同一审批人重复刷票或已完结后再次审批。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 4 个，为假的有 12 个。
 - 输入边界为重复审批人、非法审批人与达到法定人数完结共 16 组多级审批验证。
-- 契约文件 SHA-256 为 `5cf71f994d12ef38202fee23e4e0e6298a58142570882bec13e489b5a138c274`。
+- 契约文件 SHA-256 为 `433dbfdea2b356caf1d0a361444056eec467f50105fbf88119016c6db89f2208`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if core::already_approved(flow.approvers[..], flow.count, approver_id) {` 改为 `    if false {` 后，第 4 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    if business_approvals_core::already_approved(flow.approvers[..], flow.count, approver_id) {` 改为 `    if false {` 后，第 4 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
