@@ -1,4 +1,4 @@
-namespace core;
+namespace business_approvals_core;
 
 import std;
 

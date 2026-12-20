@@ -1,7 +1,7 @@
 namespace business_approvals;
 
 import std;
-import .internal.core;
+import .internal.business_approvals_core;
 
 struct ApprovalFlow {
     required_quorum: i64     = 2,
@@ -31,7 +31,7 @@ fn approve(flow: ApprovalFlow&, approver_id: i64) -> ApproveResult {
     if flow.approved {
         return ApproveResult { ok: false, rc: 2, approvals_now: flow.count, completed: true };
     }
-    if core::already_approved(flow.approvers[..], flow.count, approver_id) {
+    if business_approvals_core::already_approved(flow.approvers[..], flow.count, approver_id) {
         return ApproveResult { ok: false, rc: 3, approvals_now: flow.count, completed: false };
     }
     flow.approvers[flow.count] = approver_id;

@@ -1,6 +1,6 @@
 package {
     name = "business_approvals"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K1899 K 多级审批流程 (行业与生态 / 业务基础)"
