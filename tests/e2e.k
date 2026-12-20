@@ -12,5 +12,13 @@ fn main() {
 
     let r2 = business_approvals::approve(f, 102);
     assert(r2.ok && r2.approvals_now == 2 && r2.completed);
+
+    let b1 = business_approvals::approve(f, 0);
+    assert(!b1.ok && b1.rc == 1);
+    let b2 = business_approvals::approve(f, 103);
+    assert(!b2.ok && b2.rc == 2 && b2.completed);
+    assert(business_approvals::approvals_diagnostic(0) == "ok");
+    assert(business_approvals::approvals_diagnostic(1) == "invalid_approver_or_quorum");
+    assert(business_approvals::approvals_diagnostic(2) == "approval_already_completed");
     print("E2E OK");
 }
