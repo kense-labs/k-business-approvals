@@ -1,0 +1,8 @@
+{
+  "scope": "多级审批流引擎，要求不同审批人依次签署推进至法定门槛 (quorum)，拒绝同一审批人重复刷票或已完结后再次审批。",
+  "domain": "重复审批人、非法审批人与达到法定人数完结共 16 组多级审批验证。",
+  "mutant": [
+    "    if core::already_approved(flow.approvers[..], flow.count, approver_id) {",
+    "    if false {"
+  ]
+}
